@@ -1,0 +1,195 @@
+/* 全局樣式重設與全螢幕鎖定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #87ceeb;
+  font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+}
+
+#canvas-container {
+  width: 100%;
+  height: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 左上角進度面板 */
+#progress-panel {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  z-index: 14;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+
+.progress-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #ffd166;
+}
+
+.badge {
+  font-size: 14px;
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+.badge.done {
+  color: #06d6a0;
+  font-weight: bold;
+}
+
+/* 進場轉場黑幕 */
+#fade-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #000000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+  z-index: 20;
+}
+
+/* 提示文字：電腦版在畫面下方中央 */
+#prompt-msg {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(16, 24, 40, 0.9);
+  color: #ffffff;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.65);
+  padding: 10px 26px;
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* 過關橫幅：畫面上方中央 */
+#clear-banner {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #06d6a0, #118ab2);
+  color: #ffffff;
+  padding: 14px 32px;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: bold;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 25;
+  pointer-events: none;
+  text-align: center;
+}
+
+#clear-banner.grand {
+  background: linear-gradient(135deg, #ff9f1c, #ff4da6, #7209b7);
+  font-size: 26px;
+  border: 2px solid #fff;
+}
+
+/* 全螢幕 iframe 蓋在 3D 畫面上 */
+#game-iframe {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  border: none;
+  background-color: #14142b;
+  z-index: 30;
+}
+
+/* 手機虛擬按鍵區 */
+#mobile-controls {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  padding: 0 22px;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.dpad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.dpad-row {
+  display: flex;
+  gap: 6px;
+}
+
+.ctrl-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(20, 20, 40, 0.55);
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: bold;
+  backdrop-filter: blur(4px);
+}
+
+.ctrl-btn:active {
+  background: rgba(56, 189, 248, 0.85);
+}
+
+.action-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: rgba(56, 189, 248, 0.9);
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: bold;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+}
+
+.action-btn:active {
+  transform: scale(0.92);
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  #mobile-controls {
+    display: flex;
+  }
+  #prompt-msg {
+    bottom: auto;
+    top: 24px;
+    font-size: 18px;
+    padding: 9px 22px;
+  }
+}
